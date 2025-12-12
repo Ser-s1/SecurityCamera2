@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>توثيق كاميراتي - مدمج</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+    .animate-pulse {
+      animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+    .screen { display: none; }
+    .screen.active { display: block; }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .icon-container {
+      background: rgba(255, 255, 255, 0.12);
+      border: 2px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .bg-green-700 { --tw-bg-opacity: 1; background-color: #047857; }
+    .bg-green-800 { --tw-bg-opacity: 1; background-color: #065f46; }
+    .text-green-800 { color: #065f46; }
+
+    .barcode-icon {
+        width: 24px;
+        height: 24px;
+        fill: currentColor; /* ليتغير حسب لون الأيقونة */
+        transition: fill 0.2s;
+    }
+
+  </style>
+</head>
+<body class="bg-gray-50">
+  <div class="max-w-md mx-auto">
+
+<section id="screen-login" class="screen active">
+  <div class="min-h-screen flex flex-col items-center justify-center p-6" style="background: linear-gradient(135deg, #1e5a3a 0%, #2d7a4f 50%, #1e5a3a 100%);">
+    <div class="icon-container w-24 h-24 rounded-[1.5rem] mx-auto mb-8 flex items-center justify-center">
+      <svg class="w-12 h-12 text-white" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/>
+      </svg>
+    </div>
+
+    <div class="text-center mb-12">
+      <h1 class="text-4xl font-bold text-white mb-2" style="letter-spacing: 0.02em;">كاميرا آمنة</h1>
+      <p class="text-white text-lg opacity-80" style="font-weight: 300;">توثيق الكاميرات المنزلية عبر أبشر</p>
+    </div>
+
+    <div class="w-full max-w-2xl px-4">
+      <div class="glass-card rounded-[2rem] p-8 shadow-2xl">
+        <h2 class="text-white text-3xl font-bold text-center mb-4">تسجيل الدخول</h2>
+        <p class="text-white text-center opacity-70 mb-8 text-base">سجل دخولك بشكل آمن عبر منصة نفاذ</p>
+
+        <button onclick="showScreen('home')" class="w-full bg-white hover:bg-gray-50 text-green-800 font-bold py-4 px-6 rounded-xl flex items-center justify-center gap-3 transition-all transform hover:scale-[1.02] shadow-lg text-lg mb-8">
+          <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/>
+          </svg>
+          الدخول عبر نفاذ
+        </button>
+
+        <p class="text-white text-center text-base opacity-60 mb-4">مرتبط بـ:</p>
+        <div class="flex justify-center gap-6">
+          <button class="glass-card hover:bg-white/20 px-6 py-3 rounded-xl transition-all text-white font-bold text-base">
+            نفاذ
+          </button>
+          <button class="glass-card hover:bg-white/20 px-6 py-3 rounded-xl transition-all text-white font-bold text-base">
+            أبشر
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="screen-home" class="screen">
+  <div class="min-h-screen bg-gray-50">
+    <div class="bg-green-700 text-white p-4 rounded-b-3xl shadow-lg">
+      <div class="flex justify-between items-center mb-4">
+        <div class="flex items-center gap-3">
+          <div class="bg-white/20 p-2 rounded-lg">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path>
+            </svg>
+          </div>
+          <h2 class="text-xl font-bold">كاميراتي</h2>
+        </div>
+        <div class="flex gap-2">
+          <button onclick="showScreen('notifications')" class="bg-white/20 p-2 rounded-lg hover:bg-white/30 transition-colors relative">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
+            </svg>
+            <span class="absolute -top-1 -right-1 bg-red-500 text-xs w-5 h-5 rounded-full flex items-center justify-center">2</span>
+          </button>
+          <button onclick="showScreen('settings')" class="bg-white/20 p-2 rounded-lg hover:bg-white/30 transition-colors">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+  <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-4">
+    <p class="text-sm opacity-90 mb-1">مرحباً،</p>
+    <p class="font-bold text-lg">عبدالله محمد</p>
+    <p class="text-sm opacity-75">🆔 1234567890</p>
+  </div>
+</div>
+
+<div class="p-4">
+  <div class="bg-white rounded-2xl p-4 mb-4 shadow-md">
+    <h3 class="font-bold text-gray-800 mb-3 flex items-center gap-2">
+      <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+      إحصائيات سريعة
+    </h3>
+    <div class="grid grid-cols-3 gap-3">
+      <div class="text-center p-3 bg-green-50 rounded-xl">
+        <svg class="w-6 h-6 text-green-700 mx-auto mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path>
+        </svg>
+        <p id="stat-cameras" class="text-2xl font-bold text-green-700">3</p>
+        <p class="text-xs text-gray-600">كاميرات نشطة</p>
+      </div>
+      <div class="text-center p-3 bg-blue-50 rounded-xl">
+        <svg class="w-6 h-6 text-blue-700 mx-auto mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
+        </svg>
+        <p id="stat-delegates" class="text-2xl font-bold text-blue-700">2</p>
+        <p class="text-xs text-gray-600">مفوَّض لهم</p>
+      </div>
+      <div class="text-center p-3 bg-purple-50 rounded-xl">
+        <svg class="w-6 h-6 text-purple-700 mx-auto mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+        </svg>
+        <p class="text-2xl font-bold text-purple-700">100%</p>
+        <p class="text-xs text-gray-600">آمن</p>
+      </div>
+    </div>
+  </div>
+
+  <button onclick="showScreen('addCamera')" class="w-full bg-gradient-to-r from-green-600 to-green-700 text-white font-bold py-4 rounded-2xl mb-4 flex items-center justify-center gap-2 shadow-lg hover:shadow-xl transition-all transform hover:scale-[1.02]">
+    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+    </svg>
+    إضافة كاميرا جديدة
+  </button>
+
+  <div class="mb-4">
+    <h3 class="font-bold text-gray-800 mb-3 flex items-center justify-between">
+      <span>كاميراتي المسجلة</span>
+      <span id="cameras-count" class="text-sm text-gray-500 font-normal">3 كاميرات</span>
+    </h3>
+
+    <div id="cameras-list" class="space-y-3">
+      </div>
+
+  </div>
+
+  <div class="bg-white rounded-2xl p-4 shadow-md">
+    <h3 class="font-bold text-gray-800 mb-3">إجراءات سريعة</h3>
+    <button onclick="showScreen('delegates')" class="w-full bg-blue-50 hover:bg-blue-100 text-blue-700 py-3 rounded-xl flex items-center justify-between transition-colors mb-2">
+      <div class="flex items-center gap-3">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
+        </svg>
+        <span class="font-medium">إدارة التفويضات</span>
+      </div>
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+      </svg>
+    </button>
+  </div>
+</div>
+
+</section>
+
+<section id="screen-addCamera" class="screen min-h-screen bg-gray-50">
+    <div class="bg-green-700 text-white p-4 flex items-center gap-3">
+        <button onclick="showScreen('home')" class="btn-back hover:bg-white/20 p-2 rounded-lg transition-colors"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg></button>
+        <h2 class="text-xl font-bold">إضافة كاميرا جديدة</h2>
+    </div>
+
+<div class="p-4">
+    <div class="bg-white rounded-2xl p-4 mb-4 shadow-md">
+        <div class="flex justify-between items-center mb-2">
+            <span class="text-sm text-gray-600">الخطوة 1 من 3</span>
+            <span class="text-sm font-bold text-green-700">60%</span>
+        </div>
+        <div class="w-full bg-gray-200 rounded-full h-2">
+            <div class="bg-green-700 h-2 rounded-full" style="width:60%"></div>
+        </div>
+    </div>
+
+    <div class="bg-white rounded-2xl p-6 shadow-md">
+        <h3 class="font-bold text-gray-800 mb-4">معلومات الكاميرا</h3>
+
+        <div class="space-y-4">
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">اسم الكاميرا *</label>
+                <input id="input-camera-name" type="text" placeholder="مثال: كاميرا المدخل" class="w-full border-2 border-gray-200 rounded-xl px-4 py-3 focus:border-green-700 focus:outline-none transition-colors" />
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">نوع الكاميرا</label>
+                <div class="space-y-2">
+                    <label class="flex items-center gap-3 p-3 border-2 border-gray-200 rounded-xl cursor-pointer has-[:checked]:border-green-700 transition-colors"><input type="radio" name="type" value="داخلية" class="w-4 h-4 text-green-700 focus:ring-green-700" checked/><span>داخلية</span></label>
+                    <label class="flex items-center gap-3 p-3 border-2 border-gray-200 rounded-xl cursor-pointer has-[:checked]:border-green-700 transition-colors"><input type="radio" name="type" value="خارجية" class="w-4 h-4 text-green-700 focus:ring-green-700"/><span>خارجية</span></label>
+                    <label class="flex items-center gap-3 p-3 border-2 border-gray-200 rounded-xl cursor-pointer has-[:checked]:border-green-700 transition-colors"><input type="radio" name="type" value="متحركة" class="w-4 h-4 text-green-700 focus:ring-green-700"/><span>متحركة</span></label>
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">رقم تسلسل الجهاز *</label>
+                <div class="flex gap-2">
+                    <input id="input-camera-sn" type="text" placeholder="SN-123456789" class="flex-1 border-2 border-gray-200 rounded-xl px-4 py-3 focus:border-green-700 focus:outline-none transition-colors" />
+                    <button onclick="showScreen('scanBarcode')" type="button" class="bg-green-100 hover:bg-green-200 p-3 rounded-xl transition-colors flex-shrink-0">
+                        <svg class="barcode-icon text-green-700" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M48 27H41V24H48V27ZM48 21H41V18H48V21ZM27 48V41H24V48H27ZM21 48V41H18V48H21ZM48 48V41H41V48H48ZM0 48V41H7V48H0ZM48 0V7H41V0H48ZM0 0V7H7V0H0ZM30 30V48H33V30H30ZM15 48V30H18V48H15ZM30 0V18H33V0H30ZM15 18V0H18V18H15Z" fill="currentColor" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <button id="btn-addCamera-save" class="w-full bg-green-700 hover:bg-green-800 text-white font-bold py-4 rounded-xl mt-6 flex items-center justify-center gap-2 transition-colors shadow-lg">
+            التالي
+            <svg class="w-5 h-5 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+        </button>
+    </div>
+</div>
+
+</section>
+
+<section id="screen-scanBarcode" class="screen min-h-screen bg-black">
+    <div class="bg-black/90 backdrop-blur-sm text-white p-4 flex items-center gap-3">
+        <button onclick="showScreen('addCamera')" class="hover:bg-white/20 p-2 rounded-lg transition-colors">
+            <svg class="w-6 h-6 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+            </svg>
+        </button>
+        <h2 class="text-xl font-bold">مسح الباركود</h2>
+    </div>
+
+<div class="flex flex-col items-center justify-center px-6" style="height: calc(100vh - 200px);">
+    <div class="w-full max-w-sm">
+        <div class="relative bg-gray-900 rounded-3xl overflow-hidden shadow-2xl" style="aspect-ratio: 1/1;">
+            <div class="absolute inset-0 flex items-center justify-center">
+                <div class="relative w-64 h-64">
+                    <div class="absolute top-0 left-0 w-16 h-16 border-t-4 border-l-4 border-white rounded-tl-3xl"></div>
+                    <div class="absolute top-0 right-0 w-16 h-16 border-t-4 border-r-4 border-white rounded-tr-3xl"></div>
+                    <div class="absolute bottom-0 left-0 w-16 h-16 border-b-4 border-l-4 border-white rounded-bl-3xl"></div>
+                    <div class="absolute bottom-0 right-0 w-16 h-16 border-b-4 border-r-4 border-white rounded-br-3xl"></div>
+
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="w-full h-1 bg-gradient-to-r from-transparent via-white to-transparent animate-pulse opacity-70"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="absolute inset-0 flex items-center justify-center">
+                <svg class="w-20 h-20 text-white/20" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M3 5h2V3H3v2zm0 8h2v-2H3v2zm4 8h2v-2H7v2zM3 9h2V7H3v2zm10-6h-2v2h2V3zm6 0v2h2V3h-2zM5 21v-2H3c0 1.1.9 2 2 2zm-2-4h2v-2H3v2zM9 3H7v2h2V3zm2 18h2v-2h-2v2zm8-8h2v-2h-2v2zm0 8c1.1 0 2-.9 2-2h-2v2zm0-12h2V7h-2v2zm0 8h2v-2h-2v2zm-4 4h2v-2h-2v2zm0-16h2V3h-2v2zM7 17h2v-2H7v2zm4-8h2V7h-2v2zm-4 4h2v-2H7v2z"/>
+                </svg>
+            </div>
+        </div>
+
+        <div class="text-center mt-8">
+            <h3 class="text-white text-2xl font-bold mb-3">مسح رمز الاستجابة السريعة (QR)</h3>
+            <p class="text-white/60 text-base leading-relaxed">ضع رمز QR الخاص بالجهاز داخل الإطار.</p>
+        </div>
+    </div>
+</div>
+
+<div class="fixed bottom-0 left-0 right-0 p-6">
+    <button onclick="showScreen('addCamera')" class="w-full max-w-md mx-auto block bg-green-700 hover:bg-green-800 text-white font-bold py-4 rounded-2xl transition-all shadow-lg text-lg">
+        كتابة الرقم التسلسلي بشكل يدوي
+    </button>
+</div>
+</section>
+
+<section id="screen-delegates" class="screen min-h-screen bg-gray-50">
+    <div class="bg-green-700 text-white p-4 flex items-center gap-3">
+        <button onclick="showScreen('home')" class="btn-back hover:bg-white/20 p-2 rounded-lg transition-colors"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg></button>
+        <h2 class="text-xl font-bold">إدارة التفويضات</h2>
+    </div>
+
+<div class="p-4">
+    <button id="btn-add-delegate" class="w-full bg-gradient-to-r from-blue-600 to-blue-700 text-white font-bold py-4 rounded-2xl mb-4 flex items-center justify-center gap-2 shadow-lg hover:shadow-xl transition-all">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+        إضافة مفوَّض جديد
+    </button>
+
+    <h3 class="font-bold text-gray-800 mb-3 flex items-center gap-2"><svg class="w-5 h-5 text-green-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>المفوَّض لهم (<span id="delegates-count">0</span>)</h3>
+
+    <div id="delegates-list" class="space-y-3">
+      </div>
+</div>
+</section>
+
+<section id="screen-liveView" class="screen min-h-screen bg-black text-white">
+    <div class="bg-black/80 backdrop-blur-sm text-white p-4 flex items-center justify-between">
+        <button onclick="showScreen('home')" class="btn-back hover:bg-white/20 p-2 rounded-lg transition-colors"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg></button>
+        <h2 class="text-lg font-bold">كاميرا المدخل</h2>
+        <div class="flex items-center gap-2 bg-red-600 px-3 py-1 rounded-full">
+            <div class="w-2 h-2 bg-white rounded-full animate-pulse"></div>
+            <span class="text-sm font-bold">LIVE</span>
+        </div>
+    </div>
+
+<div class="relative h-96 bg-gray-900 flex items-center justify-center">
+    <div class="text-center text-white/50">
+        <svg class="w-16 h-16 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+        <p class="text-sm">بث مباشر - HD 1080p</p>
+    </div>
+</div>
+
+<div class="bg-gradient-to-t from-black to-transparent p-4">
+    <div class="flex justify-center gap-4 mb-4">
+        <button class="bg-white/20 hover:bg-white/30 p-4 rounded-full transition-colors">🔊</button>
+        <button class="bg-white/20 hover:bg-white/30 p-4 rounded-full transition-colors">⏸️</button>
+        <button class="bg-white/20 hover:bg-white/30 p-4 rounded-full transition-colors">📸</button>
+        <button class="bg-white/20 hover:bg-white/30 p-4 rounded-full transition-colors">💾</button>
+    </div>
+
+    <div class="bg-white rounded-2xl p-4 mb-4">
+        <h3 class="font-bold text-gray-800 mb-2">معلومات البث:</h3>
+        <div class="space-y-1 text-sm text-gray-600">
+            <p>• الجودة: HD 1080p</p>
+            <p>• الوقت: 14:35</p>
+            <p>• التاريخ: 11 ديسمبر 2025</p>
+            <p class="flex items-center gap-2">• الحالة: <span class="flex items-center gap-1 text-green-600"><div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div> متصل</span></p>
+        </div>
+    </div>
+
+    <button class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-4 rounded-2xl flex items-center justify-center gap-2 transition-colors shadow-lg">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.457-1.782 1.54-3.5L13.54 4.5c-.917-1.78-3.078-1.78-3.996 0L3.996 15.5c-.917 1.718-.002 3.5 1.538 3.5z"></path></svg>
+        إبلاغ عن حالة طارئة
+    </button>
+</div>
+</section>
+
+<section id="screen-notifications" class="screen min-h-screen bg-gray-50">
+    <div class="bg-green-700 text-white p-4 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+            <button onclick="showScreen('home')" class="btn-back hover:bg-white/20 p-2 rounded-lg transition-colors"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg></button>
+            <h2 class="text-xl font-bold">الإشعارات</h2>
+        </div>
+        <button class="hover:bg-white/20 p-2 rounded-lg transition-colors">🔕</button>
+    </div>
+
+<div class="p-4">
+    <h3 class="font-bold text-gray-800 mb-3">🔴 اليوم</h3>
+    <div id="notifications-list" class="space-y-3"></div>
+</div>
+</section>
+
+<section id="screen-settings" class="screen min-h-screen bg-gray-50">
+    <div class="bg-green-700 text-white p-4 flex items-center gap-3">
+        <button onclick="showScreen('home')" class="btn-back hover:bg-white/20 p-2 rounded-lg transition-colors"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg></button>
+        <h2 class="text-xl font-bold">الإعدادات</h2>
+    </div>
+
+<div class="p-4 space-y-3">
+    <div class="bg-white rounded-2xl p-4 shadow-md">
+        <h3 class="font-bold text-gray-800 mb-3">👤 الحساب</h3>
+        <button class="w-full text-right py-2 text-gray-700 hover:bg-gray-50 rounded-lg transition-colors">معلومات الهوية</button>
+        <button class="w-full text-right py-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors">تسجيل الخروج</button>
+    </div>
+
+    <div class="bg-white rounded-2xl p-4 shadow-md">
+        <h3 class="font-bold text-gray-800 mb-3">🔔 الإشعارات</h3>
+        <button class="w-full text-right py-2 text-gray-700 hover:bg-gray-50 rounded-lg transition-colors">تنبيهات الحركة</button>
+        <button class="w-full text-right py-2 text-gray-700 hover:bg-gray-50 rounded-lg transition-colors">التفويضات</button>
+    </div>
+
+    <div class="bg-white rounded-2xl p-4 shadow-md">
+        <h3 class="font-bold text-gray-800 mb-3">🔒 الأمان والخصوصية</h3>
+        <button class="w-full text-right py-2 text-gray-700 hover:bg-gray-50 rounded-lg transition-colors">التحقق بخطوتين</button>
+        <button class="w-full text-right py-2 text-gray-700 hover:bg-gray-50 rounded-lg transition-colors">سجل النشاط</button>
+    </div>
+
+    <div class="bg-white rounded-2xl p-4 shadow-md">
+        <h3 class="font-bold text-gray-800 mb-3">☁️ التخزين السحابي</h3>
+        <p class="text-sm text-gray-600 mb-2">المساحة المستخدمة: 2.3GB / 5GB</p>
+        <div class="w-full bg-gray-200 rounded-full h-2 mb-3">
+            <div class="bg-green-700 h-2 rounded-full" style="width:46%"></div>
+        </div>
+        <button class="w-full bg-green-700 hover:bg-green-800 text-white py-2 rounded-xl transition-colors">⬆️ ترقية الباقة</button>
+    </div>
+</div>
+</section>
+  </div>
+
+<script>
+    // Data (matching initial React state)
+    const cameras = [
+      { id:1, name: 'كاميرا المدخل', status:'active', location:'خارجية', live:true },
+      { id:2, name: 'كاميرا الحديقة', status:'active', location:'خارجية', live:false },
+      { id:3, name: 'كاميرا الصالة', status:'active', location:'داخلية', live:true }
+    ];
+    const delegates = [
+      { id:1, name:'أحمد', relation:'ابن', nationalId:'1234567890', permissions:['view','download'] },
+      { id:2, name:'سارة', relation:'زوجة', nationalId:'0987654321', permissions:['view'] }
+    ];
+    const notifications = [
+      { id:1, type:'alert', title:'تنبيه أمني', message:'تم رصد حركة غير عادية', camera:'كاميرا المدخل', time:'منذ 5 دقائق' },
+      { id:2, type:'success', title:'تفويض جديد', message:'تم إضافة “أحمد” كمفوض', time:'منذ ساعة' }
+    ];
+
+    // Helper to switch screens
+    function showScreen(screenId) {
+      document.querySelectorAll('section.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById('screen-' + screenId).classList.add('active');
+      window.scrollTo(0,0);
+    }
+
+    // Initial data population helpers (منقولة من الأكواد السابقة)
+
+    function renderCameras() {
+      const container = document.getElementById('cameras-list');
+      if (!container) return;
+      container.innerHTML = '';
+      cameras.forEach(cam => {
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-2xl p-4 mb-3 shadow-md hover:shadow-lg transition-shadow';
+        card.innerHTML = `
+          <div class="flex items-start justify-between mb-3">
+            <div class="flex items-start gap-3">
+              <div class="bg-green-100 p-3 rounded-xl"><svg class="w-6 h-6 text-green-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path></svg></div>
+              <div>
+                <h4 class="font-bold text-gray-800">${cam.name}</h4>
+                <div class="flex items-center gap-2 mt-1">
+                  <span class="flex items-center gap-1 text-xs"><div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>نشطة</span>
+                  ${cam.live ? `<span class="flex items-center gap-1 text-xs bg-red-100 text-red-700 px-2 py-1 rounded-full"><svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>بث مباشر</span>` : ''}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex gap-2">
+            <button onclick="showScreen('liveView')" class="flex-1 bg-green-700 hover:bg-green-800 text-white py-2 rounded-xl flex items-center justify-center gap-2 transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+              عرض
+            </button>
+            <button class="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-700 py-2 rounded-xl flex items-center justify-center gap-2 transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>إعدادات
+            </button>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+      document.getElementById('cameras-count').textContent = cameras.length + ' كاميرات';
+      document.getElementById('stat-cameras').textContent = cameras.length;
+    }
+
+    function renderDelegates() {
+      const container = document.getElementById('delegates-list');
+      if (!container) return;
+      container.innerHTML = '';
+      delegates.forEach(d => {
+        const div = document.createElement('div');
+        div.className = 'bg-white rounded-2xl p-4 mb-3 shadow-md';
+        div.innerHTML = `
+          <div class="flex items-start justify-between mb-3">
+            <div class="flex items-center gap-3">
+              <div class="bg-blue-100 w-12 h-12 rounded-full flex items-center justify-center"><svg class="w-6 h-6 text-blue-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg></div>
+              <div>
+                <h4 class="font-bold text-gray-800">${d.name}</h4>
+                <p class="text-sm text-gray-600">${d.relation}</p>
+                <p class="text-xs text-gray-500 mt-1">🆔 ${d.nationalId}</p>
+              </div>
+            </div>
+          </div>
+          <div class="bg-gray-50 rounded-xl p-3 mb-3">
+            <p class="text-xs font-bold text-gray-700 mb-2">الصلاحيات:</p>
+            <div class="space-y-1">
+              <div class="flex items-center gap-2"><svg class="w-4 h-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg><span class="text-sm">مشاهدة مباشرة</span></div>
+              ${d.permissions.includes('download') ? `<div class="flex items-center gap-2"><svg class="w-4 h-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg><span class="text-sm">تحميل التسجيلات</span></div>` : `<div class="flex items-center gap-2"><svg class="w-4 h-4 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg><span class="text-sm text-gray-400">تحميل التسجيلات</span></div>`}
+              <div class="flex items-center gap-2"><svg class="w-4 h-4 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg><span class="text-sm text-gray-400">تعديل الإعدادات</span></div>
+            </div>
+          </div>
+          <div class="flex gap-2">
+            <button class="flex-1 bg-blue-100 hover:bg-blue-200 text-blue-700 py-2 rounded-xl transition-colors">✏️ تعديل</button>
+            <button class="flex-1 bg-red-100 hover:bg-red-200 text-red-700 py-2 rounded-xl transition-colors">🗑️ حذف</button>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+      document.getElementById('delegates-count').textContent = delegates.length;
+      document.getElementById('stat-delegates').textContent = delegates.length;
+    }
+
+    function renderNotifications() {
+      const container = document.getElementById('notifications-list');
+      if (!container) return;
+      container.innerHTML = '';
+      notifications.forEach(n => {
+        const wrapper = document.createElement('div');
+        wrapper.className = `rounded-2xl p-4 mb-3 shadow-md ${n.type === 'alert' ? 'bg-red-50 border-2 border-red-200' : 'bg-green-50 border-2 border-green-200'}`;
+        wrapper.innerHTML = `
+          <div class="flex items-start gap-3">
+            <div class="p-2 rounded-xl ${n.type === 'alert' ? 'bg-red-200' : 'bg-green-200'}">
+              ${n.type === 'alert' ? `<svg class="w-5 h-5 text-red-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.457-1.782 1.54-3.5L13.54 4.5c-.917-1.78-3.078-1.78-3.996 0L3.996 15.5c-.917 1.718-.002 3.5 1.538 3.5z"></path></svg>` : `<svg class="w-5 h-5 text-green-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>`}
+            </div>
+            <div class="flex-1">
+              <h4 class="font-bold text-gray-800">${n.title}</h4>
+              <p class="text-sm text-gray-600 mt-1">${n.message}</p>
+              ${n.camera ? `<p class="text-xs text-gray-500 mt-1">${n.camera}</p>` : ''}
+              <p class="text-xs text-gray-400 mt-2">⏰ ${n.time}</p>
+            </div>
+          </div>
+          ${n.type === 'alert' ? `<button class="w-full bg-red-600 hover:bg-red-700 text-white py-2 rounded-xl mt-3 text-sm transition-colors">عرض التسجيل</button>` : ''}
+        `;
+        container.appendChild(wrapper);
+      });
+    }
+
+    // Wiring
+    document.addEventListener('DOMContentLoaded', () => {
+        renderCameras();
+        renderDelegates();
+        renderNotifications();
+
+        // Handle Camera Save Button
+        const saveBtn = document.getElementById('btn-addCamera-save');
+        if (saveBtn) {
+            saveBtn.addEventListener('click', () => {
+                const name = document.getElementById('input-camera-name').value || 'كاميرا جديدة';
+                const type = document.querySelector('input[name="type"]:checked')?.value || 'غير معروف';
+                cameras.push({ id: Date.now(), name, status:'active', location:type, live:false });
+                renderCameras();
+                showScreen('home');
+            });
+        }
+    });
+
+</script>
+</body>
+</html>
