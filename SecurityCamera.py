@@ -75,7 +75,12 @@ html_content = """
 
     <script type="text/babel">
         const { useState, useEffect } = React;
-
+        const IconTrash = ({ className }) => (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+                <polyline points="3 6 5 6 21 6"></polyline>
+                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+            </svg>
+        );
         // --- 1. SVG Icons (Custom components to match the video style) ---
         // --- 1.1 New Icons for Settings ---
         const IconUserCircle = ({ className }) => (
@@ -199,161 +204,120 @@ html_content = """
                 </div>
             );
 // --- Screen 2: Home Screen (Matching the Video 00:03) ---
-            const HomeScreen = () => (
-                <div className="min-h-screen bg-[#f8f9fa] pb-20">
-                    {/* Top Green Header */}
-                    <div className="bg-[#115e47] text-white pt-6 pb-12 px-5 rounded-b-[2.5rem] shadow-lg relative z-0">
-                        <div className="flex justify-between items-center mb-6">
-                            <div className="flex items-center gap-2">
-                                <IconCamera className="w-6 h-6" />
-                                <span className="text-xl font-bold">كاميراتي</span>
-                            </div>
-                            <div className="flex gap-3">
-                                <button onClick={() => setScreen('notifications')} className="p-2 bg-white/10 rounded-xl hover:bg-white/20 relative transition-colors">
-                                    <IconBell className="w-6 h-6" />
-                                    {/* Red Dot for Notifications */}
-                                    <span className="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border border-[#115e47]"></span>
-                                </button>
-                                <button onClick={() => setScreen('settings')} className="p-2 bg-white/10 rounded-xl hover:bg-white/20 transition-colors">
-                                    <IconSettings className="w-6 h-6" />
-                                </button>
-                            </div>
-                        </div>
+           // --- Screen 2: Home Screen (Modified with Delete Logic) ---
+            const HomeScreen = () => {
+                
+                // دالة منطق الحذف الجديدة
+                const handleDelete = (id, name) => {
+                    if(confirm(`هل أنت متأكد من حذف "${name}"؟`)) {
+                        // حذف الكاميرا من القائمة في الواجهة
+                        const updatedCameras = cameras.filter(cam => cam.id !== id);
+                        setCameras(updatedCameras);
+                        
+                        // إرسال أمر الحذف لبايثون
+                        callPython('delete_camera', id);
+                        showStatus("تم حذف الكاميرا بنجاح");
+                    }
+                };
 
-                        {/* User Info Card inside Header */}
-                        <div className="flex items-center gap-4 mb-4">
-                            <div className="w-14 h-14 bg-white/20 rounded-full flex items-center justify-center text-2xl border-2 border-white/30 backdrop-blur-md">
-                                👤
-                            </div>
-                            <div>
-                                <p className="text-sm text-white/80 font-light">مرحباً،</p>
-                                <h2 className="text-xl font-bold">عبدالله محمد</h2>
-                                <div className="flex items-center gap-1 text-xs bg-[#0b3d2e]/50 px-2 py-1 rounded-md mt-1 w-fit">
-                                    <span className="opacity-70">ID</span>
-                                    <span className="font-mono tracking-wider">1234567890</span>
+                return (
+                    <div className="min-h-screen bg-[#f8f9fa] pb-20">
+                        {/* Header Section */}
+                        <div className="bg-[#115e47] text-white pt-6 pb-12 px-5 rounded-b-[2.5rem] shadow-lg relative z-0">
+                            <div className="flex justify-between items-center mb-6">
+                                <div className="flex items-center gap-2">
+                                    <IconCamera className="w-6 h-6" />
+                                    <span className="text-xl font-bold">كاميراتي</span>
+                                </div>
+                                <div className="flex gap-3">
+                                    <button onClick={() => setScreen('notifications')} className="p-2 bg-white/10 rounded-xl hover:bg-white/20 relative transition-colors">
+                                        <IconBell className="w-6 h-6" />
+                                        <span className="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border border-[#115e47]"></span>
+                                    </button>
+                                    <button onClick={() => setScreen('settings')} className="p-2 bg-white/10 rounded-xl hover:bg-white/20 transition-colors">
+                                        <IconSettings className="w-6 h-6" />
+                                    </button>
                                 </div>
                             </div>
-                        </div>
-                    </div>
 
-                    <div className="px-5 -mt-8 relative z-10">
-                        {/* Stats Cards (Floating over header) */}
-                        <div className="bg-white rounded-2xl p-4 shadow-md mb-5">
-                            <div className="flex items-center gap-2 mb-3">
-                                <div className="w-2 h-2 rounded-full bg-absher-green animate-pulse"></div>
-                                <h3 className="font-bold text-gray-700 text-sm">إحصائيات سريعة</h3>
-                            </div>
-                            <div className="grid grid-cols-3 gap-3">
-                                {/* Card 1 */}
-                                <div className="bg-[#f0f9f6] p-3 rounded-xl flex flex-col items-center justify-center border border-[#e1f0eb]">
-                                    <IconCamera className="w-6 h-6 text-absher-green mb-1" />
-                                    <span className="text-2xl font-bold text-gray-800">{cameras.length}</span>
-                                    <span className="text-[10px] text-gray-500">كاميرات نشطة</span>
-                                </div>
-                                {/* Card 2 */}
-                                <div className="bg-[#f3f6fa] p-3 rounded-xl flex flex-col items-center justify-center border border-[#e6ebf5]">
-                                    <IconUsers className="w-6 h-6 text-blue-600 mb-1" />
-                                    <span className="text-2xl font-bold text-gray-800">2</span>
-                                    <span className="text-[10px] text-gray-500">مفوَّض لهم</span>
-                                </div>
-                                {/* Card 3 */}
-                                <div className="bg-[#faf3f8] p-3 rounded-xl flex flex-col items-center justify-center border border-[#f5e6f0]">
-                                    <IconShield className="w-6 h-6 text-purple-600 mb-1" />
-                                    <span className="text-2xl font-bold text-gray-800">100%</span>
-                                    <span className="text-[10px] text-gray-500">آمن</span>
+                            <div className="flex items-center gap-4 mb-4">
+                                <div className="w-14 h-14 bg-white/20 rounded-full flex items-center justify-center text-2xl border-2 border-white/30 backdrop-blur-md">👤</div>
+                                <div>
+                                    <p className="text-sm text-white/80 font-light">مرحباً،</p>
+                                    <h2 className="text-xl font-bold">عبدالله محمد</h2>
                                 </div>
                             </div>
                         </div>
 
-                        {/* Add Camera Button (Big Green Button) */}
-                        <button 
-                            onClick={() => setScreen('addCamera')}
-                            className="w-full bg-gradient-to-r from-[#115e47] to-[#167a5c] text-white py-4 rounded-2xl shadow-lg flex items-center justify-center gap-2 font-bold hover:shadow-xl transition-all active:scale-[0.98] mb-6"
-                        >
-                            <div className="bg-white/20 p-1 rounded-lg">
-                                <IconPlus className="w-5 h-5" />
+                        <div className="px-5 -mt-8 relative z-10">
+                            {/* Add Camera Button */}
+                            <button 
+                                onClick={() => setScreen('addCamera')}
+                                className="w-full bg-gradient-to-r from-[#115e47] to-[#167a5c] text-white py-4 rounded-2xl shadow-lg flex items-center justify-center gap-2 font-bold hover:shadow-xl transition-all active:scale-[0.98] mb-6"
+                            >
+                                <div className="bg-white/20 p-1 rounded-lg"><IconPlus className="w-5 h-5" /></div>
+                                إضافة كاميرا جديدة
+                            </button>
+
+                            {/* Camera List */}
+                            <div className="flex justify-between items-end mb-4 px-1">
+                                <h3 className="font-bold text-gray-800 text-lg">كاميراتي المسجلة</h3>
+                                <span className="text-xs text-gray-500">{cameras.length} كاميرات</span>
                             </div>
-                            إضافة كاميرا جديدة
-                        </button>
 
-                        {/* Camera List Header */}
-                        <div className="flex justify-between items-end mb-4 px-1">
-                            <h3 className="font-bold text-gray-800 text-lg">كاميراتي المسجلة</h3>
-                            <span className="text-xs text-gray-500">{cameras.length} كاميرات</span>
-                        </div>
-
-                        {/* Camera Cards List */}
-                        <div className="space-y-4">
-                            {cameras.map((cam) => (
-                                <div key={cam.id} className="bg-white p-4 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
-                                    <div className="flex justify-between items-start mb-4">
-                                        <div className="flex gap-4">
-                                            {/* Camera Icon Box */}
-                                            <div className="w-12 h-12 rounded-2xl bg-[#e6f6f0] flex items-center justify-center text-absher-green">
-                                                <IconCamera className="w-6 h-6" />
-                                            </div>
-                                            <div>
-                                                <h4 className="font-bold text-gray-800 text-base">{cam.name}</h4>
-                                                <div className="flex items-center gap-2 mt-1">
-                                                    <span className="flex items-center gap-1 text-[10px] text-gray-500 bg-gray-100 px-2 py-0.5 rounded-full">
-                                                        <span className="w-1.5 h-1.5 rounded-full bg-green-500"></span>
-                                                        {cam.status}
-                                                    </span>
-                                                    {cam.isLive && (
-                                                        <span className="flex items-center gap-1 text-[10px] text-red-600 bg-red-50 px-2 py-0.5 rounded-full border border-red-100">
-                                                            <span className="animate-pulse">●</span> بث مباشر
+                            <div className="space-y-4">
+                                {cameras.map((cam) => (
+                                    <div key={cam.id} className="bg-white p-4 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+                                        <div className="flex justify-between items-start mb-4">
+                                            <div className="flex gap-4">
+                                                <div className="w-12 h-12 rounded-2xl bg-[#e6f6f0] flex items-center justify-center text-absher-green">
+                                                    <IconCamera className="w-6 h-6" />
+                                                </div>
+                                                <div>
+                                                    <h4 className="font-bold text-gray-800 text-base">{cam.name}</h4>
+                                                    <div className="flex items-center gap-2 mt-1">
+                                                        <span className="flex items-center gap-1 text-[10px] text-gray-500 bg-gray-100 px-2 py-0.5 rounded-full">
+                                                            <span className="w-1.5 h-1.5 rounded-full bg-green-500"></span>
+                                                            {cam.status}
                                                         </span>
-                                                    )}
+                                                        {cam.isLive && (
+                                                            <span className="flex items-center gap-1 text-[10px] text-red-600 bg-red-50 px-2 py-0.5 rounded-full border border-red-100">
+                                                                <span className="animate-pulse">●</span> بث مباشر
+                                                            </span>
+                                                        )}
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
-                                    </div>
 
-                                    {/* Action Buttons */}
-                                    <div className="flex gap-3">
-                                        <button 
-                                            onClick={() => {
-                                                callPython('view_camera', cam.name);
-                                                setScreen('live');
-                                            }}
-                                            className="flex-1 bg-[#115e47] text-white py-2.5 rounded-xl text-sm font-bold hover:bg-[#0d4a38] transition-colors flex items-center justify-center gap-2 shadow-sm"
-                                        >
-                                            <IconEye className="w-4 h-4" />
-                                            عرض
-                                        </button>
-                                        <button className="flex-1 bg-white text-gray-600 border border-gray-200 py-2.5 rounded-xl text-sm font-medium hover:bg-gray-50 transition-colors flex items-center justify-center gap-2">
-                                            <IconSettings className="w-4 h-4" />
-                                            إعدادات
-                                        </button>
-                                    </div>
-                                </div>
-                            ))}
-                        </div>
+                                        {/* Action Buttons (Updated with Delete) */}
+                                        <div className="flex gap-2">
+                                            <button 
+                                                onClick={() => { callPython('view_camera', cam.name); setScreen('live'); }}
+                                                className="flex-1 bg-[#115e47] text-white py-2.5 rounded-xl text-sm font-bold hover:bg-[#0d4a38] transition-colors flex items-center justify-center gap-2 shadow-sm"
+                                            >
+                                                <IconEye className="w-4 h-4" /> عرض
+                                            </button>
+                                            
+                                            <button className="w-12 bg-gray-50 text-gray-600 border border-gray-200 rounded-xl flex items-center justify-center hover:bg-gray-100 transition-colors">
+                                                <IconSettings className="w-5 h-5" />
+                                            </button>
 
-                        {/* Quick Action: Delegates */}
-                        <div className="mt-6 mb-8">
-                            <h3 className="font-bold text-gray-800 text-lg mb-3 px-1">إجراءات سريعة</h3>
-                            <button 
-                                onClick={() => setScreen('delegates')}
-                                className="w-full bg-white p-4 rounded-2xl shadow-sm border border-gray-100 flex items-center justify-between group hover:border-absher-green/30 transition-all"
-                            >
-                                <div className="flex items-center gap-4">
-                                    <div className="w-10 h-10 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center">
-                                        <IconUsers className="w-5 h-5" />
+                                            {/* زر الحذف الجديد */}
+                                            <button 
+                                                onClick={() => handleDelete(cam.id, cam.name)}
+                                                className="w-12 bg-red-50 text-red-500 border border-red-100 rounded-xl flex items-center justify-center hover:bg-red-100 transition-colors"
+                                            >
+                                                <IconTrash className="w-5 h-5" />
+                                            </button>
+                                        </div>
                                     </div>
-                                    <div className="text-right">
-                                        <h4 className="font-bold text-gray-800">إدارة التفويضات</h4>
-                                        <p className="text-xs text-gray-500">إضافة أو حذف مستخدمين</p>
-                                    </div>
-                                </div>
-                                <div className="text-gray-400 group-hover:text-absher-green transition-colors transform rotate-180">
-                                    ➜
-                                </div>
-                            </button>
+                                ))}
+                            </div>
                         </div>
                     </div>
-                </div>
-            );
+                );
+            };
 // --- Screen 3: Live View (Dark Mode) ---
             const LiveScreen = () => (
                 <div className="min-h-screen bg-black flex flex-col text-white">
@@ -397,49 +361,113 @@ html_content = """
             );
 
             // --- Screen 4: Add Camera (Progress Steps) ---
-            const AddCameraScreen = () => (
-                <div className="min-h-screen bg-gray-50">
-                    <div className="bg-[#115e47] p-6 pb-10 text-white rounded-b-3xl shadow-lg">
-                        <div className="flex items-center gap-3">
-                            <button onClick={() => setScreen('home')} className="p-2 bg-white/10 rounded-lg"><span className="rotate-180 block">➜</span></button>
-                            <h2 className="text-lg font-bold">إضافة جهاز جديد</h2>
-                        </div>
-                    </div>
+            // --- Screen 4: Add Camera (Functional Version) ---
+            // --- Screen 4: Add Camera (Modified with Barcode Logic) ---
+            const AddCameraScreen = () => {
+                const [newName, setNewName] = useState('');
+                const [newSN, setNewSN] = useState('');
+                const [isScanning, setIsScanning] = useState(false); // حالة للمسح
 
-                    <div className="px-5 -mt-6">
-                        <div className="bg-white rounded-2xl p-6 shadow-md mb-6">
-                            <div className="flex justify-between text-xs text-gray-500 mb-2">
-                                <span>الخطوة 1 من 3</span>
-                                <span className="text-[#115e47] font-bold">30%</span>
-                            </div>
-                            <div className="h-2 bg-gray-100 rounded-full overflow-hidden">
-                                <div className="h-full w-1/3 bg-[#115e47] rounded-full"></div>
+                // دالة محاكاة مسح الباركود
+                const handleScanBarcode = () => {
+                    setIsScanning(true);
+                    showStatus("جاري مسح الباركود...");
+                    
+                    // محاكاة تأخير الكاميرا (1.5 ثانية)
+                    setTimeout(() => {
+                        const randomSN = "SN-" + Math.floor(100000 + Math.random() * 900000);
+                        setNewSN(randomSN);
+                        setIsScanning(false);
+                        showStatus("تم قراءة الباركود بنجاح!");
+                    }, 1500);
+                };
+
+                // دالة الحفظ
+                const handleAddCamera = () => {
+                    if (!newName) {
+                        alert("يرجى إدخال اسم الكاميرا");
+                        return;
+                    }
+
+                    const newCameraItem = {
+                        id: Date.now(),
+                        name: newName,
+                        status: 'قيد التحقق',
+                        type: 'لاسلكية',
+                        isLive: false
+                    };
+
+                    setCameras([...cameras, newCameraItem]);
+                    callPython('add_new_camera', JSON.stringify({ ...newCameraItem, sn: newSN }));
+                    callPython('simulate_verification');
+                    showStatus("تم إضافة الكاميرا بنجاح");
+                    setScreen('home');
+                };
+
+                return (
+                    <div className="min-h-screen bg-gray-50">
+                        <div className="bg-[#115e47] p-6 pb-10 text-white rounded-b-3xl shadow-lg">
+                            <div className="flex items-center gap-3">
+                                <button onClick={() => setScreen('home')} className="p-2 bg-white/10 rounded-lg"><span className="rotate-180 block">➜</span></button>
+                                <h2 className="text-lg font-bold">إضافة جهاز جديد</h2>
                             </div>
                         </div>
 
-                        <div className="space-y-4">
-                            <div>
-                                <label className="block text-sm font-bold text-gray-700 mb-2">اسم الكاميرا</label>
-                                <input type="text" placeholder="مثال: كاميرا السور الخارجي" className="w-full p-4 bg-white border border-gray-200 rounded-xl focus:outline-none focus:border-[#115e47] focus:ring-1 focus:ring-[#115e47]" />
-                            </div>
-                            <div>
-                                <label className="block text-sm font-bold text-gray-700 mb-2">الرقم التسلسلي (S/N)</label>
-                                <div className="relative">
-                                    <input type="text" placeholder="امسح الباركود أو أدخل الرقم" className="w-full p-4 bg-white border border-gray-200 rounded-xl focus:outline-none focus:border-[#115e47]" />
-                                    <span className="absolute left-4 top-4 text-gray-400 text-xl">📷</span>
+                        <div className="px-5 -mt-6">
+                            <div className="bg-white rounded-2xl p-6 shadow-md mb-6">
+                                <div className="flex justify-between text-xs text-gray-500 mb-2">
+                                    <span>الخطوة 1 من 3</span>
+                                    <span className="text-[#115e47] font-bold">30%</span>
+                                </div>
+                                <div className="h-2 bg-gray-100 rounded-full overflow-hidden">
+                                    <div className="h-full w-1/3 bg-[#115e47] rounded-full"></div>
                                 </div>
                             </div>
 
-                            <button onClick={() => {
-                                callPython('simulate_verification');
-                                setScreen('home');
-                            }} className="w-full bg-[#115e47] text-white py-4 rounded-xl font-bold mt-4 shadow-lg hover:shadow-xl transition-all">
-                                متابعة والتحقق
-                            </button>
+                            <div className="space-y-4">
+                                <div>
+                                    <label className="block text-sm font-bold text-gray-700 mb-2">اسم الكاميرا</label>
+                                    <input 
+                                        type="text" 
+                                        value={newName}
+                                        onChange={(e) => setNewName(e.target.value)}
+                                        placeholder="مثال: كاميرا السور الخارجي" 
+                                        className="w-full p-4 bg-white border border-gray-200 rounded-xl focus:outline-none focus:border-[#115e47] focus:ring-1 focus:ring-[#115e47]" 
+                                    />
+                                </div>
+                                <div>
+                                    <label className="block text-sm font-bold text-gray-700 mb-2">الرقم التسلسلي (S/N)</label>
+                                    <div className="relative">
+                                        <input 
+                                            type="text" 
+                                            value={newSN}
+                                            onChange={(e) => setNewSN(e.target.value)}
+                                            placeholder="امسح الباركود أو أدخل الرقم" 
+                                            className="w-full p-4 pl-12 bg-white border border-gray-200 rounded-xl focus:outline-none focus:border-[#115e47]" 
+                                        />
+                                        
+                                        {/* أيقونة الباركود التفاعلية */}
+                                        <button 
+                                            onClick={handleScanBarcode}
+                                            disabled={isScanning}
+                                            className={`absolute left-3 top-3 p-1.5 rounded-lg transition-all ${isScanning ? 'bg-green-100 text-green-600 animate-pulse' : 'bg-gray-100 text-gray-500 hover:bg-gray-200'}`}
+                                        >
+                                            <IconCamera className="w-6 h-6" />
+                                        </button>
+                                    </div>
+                                    <p className="text-[10px] text-gray-400 mt-2 mr-1">
+                                        * اضغط على أيقونة الكاميرا لمسح الباركود تلقائياً
+                                    </p>
+                                </div>
+
+                                <button onClick={handleAddCamera} className="w-full bg-[#115e47] text-white py-4 rounded-xl font-bold mt-4 shadow-lg hover:shadow-xl transition-all">
+                                    متابعة والتحقق
+                                </button>
+                            </div>
                         </div>
                     </div>
-                </div>
-            );
+                );
+            };
             // --- Screen 5: Delegates Management (إدارة التفويضات) ---
             // --- Screen 5: Delegates Management (تفاعلية بالكامل) ---
             const DelegatesScreen = () => {
@@ -902,40 +930,42 @@ class Api:
             self._window.evaluate_js('showStatus("جاري التحقق من الجهاز عبر أبشر...")')
             self.connect_to_absher_rest_api("1234567890")
 
-        # --- الأوامر الجديدة لإدارة التفويضات ---
+        # --- التعامل مع المفوضين (Delegates) ---
         elif action == 'add_delegate':
-            # payload هنا سيحتوي على بيانات المفوض بتنسيق JSON
-            # يمكنك هنا إضافة كود لحفظ البيانات في قاعدة بيانات SQLite
-            print(f"✅ تم طلب إضافة مفوض جديد: {payload}")
-            # مثال: self.db.insert_delegate(payload)
+            print(f"✅ Delegate Added: {payload}")
 
         elif action == 'delete_delegate':
-            # payload هنا هو رقم الـ ID
-            print(f"🗑️ تم طلب حذف المفوض رقم: {payload}")
-            # مثال: self.db.delete_delegate(payload)
-            # ... داخل دالة handle_action ...
+            print(f"🗑️ Delegate Deleted: ID {payload}")
 
+        # --- التعامل مع الكاميرات (الكود الجديد) ---
+        elif action == 'add_new_camera':
+            import json
+            cam_data = json.loads(payload)
+            print(f"📷 New Camera Added: {cam_data['name']} (S/N: {cam_data.get('sn')})")
+            # يمكنك هنا إضافة كود لحفظ الكاميرا في قاعدة البيانات
+
+        elif action == 'delete_camera':
+            print(f"🗑️ Camera Deleted: ID {payload}")
+            # يمكنك هنا إضافة كود لحذف الكاميرا من قاعدة البيانات
+
+        # --- إعدادات أخرى ---
         elif action == 'logout':
             print("🔑 User logged out.")
-        # هنا يمكنك مسح التوكن أو الجلسة
 
         elif action == 'update_setting':
-            # يقوم بحفظ الإعدادات القادمة من الواجهة
             import json
             data = json.loads(payload)
             print(f"⚙️ Setting Updated: {data['key']} -> {data['value']}")
-            # مثال: save_preferences_to_db(data['key'], data['value'])
 
         elif action == 'get_activity_log':
-            # محاكاة جلب سجل النشاط
-            self._window.evaluate_js('showStatus("تم تحديث سجل النشاط (راجع التيرمينال)")')
-            print("📋 Activity Log Requested: [Login 10:00 AM], [Camera View 10:05 AM]")
-
-            # ... داخل دالة handle_action ...
+            self._window.evaluate_js('showStatus("تم تحديث سجل النشاط")')
+            print("📋 Activity Log Requested")
 
         elif action == 'clear_notifications':
-            print("🔔 Notifications Cleared by user.")
-            # هنا يمكنك إضافة كود لمسح الإشعارات من قاعدة البيانات
+            print("🔔 Notifications Cleared.")
+
+        elif action == 'view_camera':
+            print(f"👁️ Viewing Camera: {payload}")
     def _simulate_login_process(self):
         steps = [
             "جاري الاتصال بـ نفاذ...",
@@ -957,7 +987,7 @@ if __name__ == '__main__':
         html=html_content,
         js_api=api,
         width=420,  # عرض الجوال
-        height=850,  # طول الجوال
+        height=700,  # طول الجوال
         resizable=True,
         background_color='#115e47'  # لون الخلفية الأساسي أثناء التحميل
     )
